@@ -177,23 +177,6 @@
       }
     });
 
-    var cvLink = document.querySelector('[data-site-cv-download]');
-    if (cvLink) {
-      var cvPath = get(cfg, 'cv.filePath');
-      if (cvPath) cvLink.setAttribute('href', cvPath);
-    }
-
-    var cvTip = document.querySelector('[data-cv-tooltip]');
-    if (cvTip && cfg.cv) {
-      var c = cfg.cv;
-      setLinesWithBreaks(cvTip, [
-        'File name: ' + (c.fileName || ''),
-        'Last updated: ' + (c.lastUpdated || ''),
-        'File size: ' + (c.fileSizeLabel || ''),
-        'File type: ' + (c.fileType || ''),
-      ]);
-    }
-
     var articleMeta = document.querySelector('article [itemprop="description"][data-site-content]');
     if (articleMeta) {
       var mv = get(cfg, articleMeta.getAttribute('data-site-content'));

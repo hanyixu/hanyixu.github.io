@@ -13,9 +13,9 @@ Hanyi Xu's personal academic website — a static site hosted on GitHub Pages at
 | Page | File | Key sections |
 |------|------|-------------|
 | Home / About Me | `index.html` | Profile card (sidebar), About Me text, Education cards, Research Interest chips, tech links |
-| Research | `research.html` | Research Overview, Research Themes (4 cards), Master's Thesis summary |
+| Research | `research.html` | Research Overview, Research Affiliations (lab cards linking to each lab), Master's Thesis summary |
 | Publications | `publications.html` | Sidebar filter, Manuscripts + Presentations sections with pub-card layout |
-| CV | `cv.html` | Sidebar (contact, links, skills, licenses) + Main (education, research experience, publications, teaching, service, industry, language) |
+| CV | `cv.html` | Embedded Google Docs preview + direct document link |
 | Photo Lab | `photo-lab.html` | Client-side gallery with tag filtering and lightbox |
 
 ### Navigation
@@ -31,12 +31,12 @@ Every page has `<footer class="site-footer">` with brand name, copyright year, "
 This is the **single source of truth** for all site-wide data. Never hardcode personal info, links, or CV metadata in HTML pages. Always edit `config/site.json` instead.
 
 Structure:
-- `person` — displayName, pronouns, location, affiliation
+- `person` — displayName, position, pronouns, location, affiliation
 - `links` — email, orcid, github, linkedin
 - `profiles` — avatarPath, avatarAlt
 - `site` — titleSuffix, defaultMetaDescription, copyrightYear, lastUpdatedLabel
-- `cv` — filePath, fileName, lastUpdated, fileSizeLabel, fileType
-- `about` — locationLine, introText, education (array), researchInterests (array), computerBuildUrl, computerTestUrl
+- `cv` — documentUrl (open in Google Docs), previewUrl (embedded preview)
+- `about` — locationLine, introText, education (array), affiliations (array of {name, acronym, org, url}), researchInterests (array), computerBuildUrl, computerTestUrl
 - `research` — overview, tagline
 - `publications` — intro
 - `photoLab` — intro
@@ -52,11 +52,10 @@ The file `assets/js/apply-site-config.js` reads `config/site.json` via sync XHR 
 | `data-site-alt="path"` | Sets `alt` attribute |
 | `data-site-content="path"` | Sets `textContent` (or `content` for `<meta>`) |
 | `data-site-block="education"` | Generates education cards from `about.education` array |
+| `data-site-block="affiliations"` | Generates lab cards from `about.affiliations` array |
 | `data-site-block="research-interests"` | Generates interest chips from `about.researchInterests` array |
 | `data-site-footer-copyright` | Generates "© YYYY Name" |
 | `data-site-footer-updated` | Generates "Site last updated LABEL" |
-| `data-site-cv-download` | Sets download link href from `cv.filePath` |
-| `data-cv-tooltip` | Populates CV file metadata tooltip |
 | `data-page-title="Title"` | Sets `<title>Title - Hanyi Xu</title>` using `site.titleSuffix` |
 
 To change the site tagline, email address, or any repeated data, **edit `config/site.json` only**. Do not touch the HTML.
@@ -190,17 +189,13 @@ When adding photos:
 
 ## CV Page-specific Patterns
 
-- `cv-page-header` — header with title + download button + file metadata tooltip
-- `cv-layout` — sidebar (`cv-sidebar`) + main (`cv-main`) two-column layout
-- `cv-sidebar__block` — contact, links, skills (chip groups), licenses
-- `cv-sidebar__list` — icon + text list items
-- `cv-section` — main content sections with icon + title
-- `cv-edu-item` — education entries (date + degree + school)
-- `cv-entry` — research/industry entries (role + date + org + PI + bullet list)
-- `cv-teaching-item` — teaching entries (icon + school + bullet list)
-- `cv-simple-list` — plain bullet list for licenses, service, language
-- `cv-lang` — language display (bold labels)
-- The PDF download button uses `data-site-cv-download` + `data-cv-tooltip`
+- The CV content is maintained in Google Docs, not in HTML or an uploaded PDF.
+- `config/site.json` stores `cv.documentUrl` (the shared document) and `cv.previewUrl` (its `/preview` URL).
+- `cv-page-header` contains the title and an “Open in Google Docs” link using `data-site-href="cv.documentUrl"`.
+- `cv-document__frame` embeds the document using `data-site-src="cv.previewUrl"` and an accessible title.
+- Keep the document accessible to anyone with the link as a viewer so visitors do not need to sign in.
+- Refreshing the CV page loads the current document; there is no local content copy or polling that interrupts reading.
+- Archived PDF files are not linked from the CV page.
 
 ## File Structure Conventions
 

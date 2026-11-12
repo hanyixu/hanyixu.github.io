@@ -1,9 +1,10 @@
 {
   "person": {
     "displayName": "Hanyi Xu",
+    "position": "Ph.D. Student",
     "pronouns": "He/Him/His",
     "location": "Ningbo, China",
-    "affiliation": "Florida State University"
+    "affiliation": "School of Communication, Florida State University"
   },
   "links": {
     "email": "hx26@fsu.edu",
@@ -19,29 +20,30 @@
   },
   "site": {
     "titleSuffix": "Hanyi Xu",
-    "defaultMetaDescription": "PhD Student at Florida State University",
+    "defaultMetaDescription": "Hanyi Xu is a Ph.D. student in the School of Communication at Florida State University studying media psychology, human-computer interaction, interactive media, and artificial intelligence.",
     "photoLabMetaDescription": "Photography works by Hanyi Xu",
     "copyrightYear": 2026,
-    "lastUpdatedLabel": "June 2026"
+    "lastUpdatedLabel": "October 2026"
   },
   "cv": {
-    "filePath": "./files/CV_HanyiXu.pdf",
-    "fileName": "CV_HanyiXu.pdf",
-    "lastUpdated": "2026-06",
-    "fileSizeLabel": "65KB",
-    "fileType": "PDF"
+    "documentUrl": "https://docs.google.com/document/d/1PcXUc1_tF6EhJeF__TOLpSCcKTZH9VEZZqt8pK_13UI/edit?usp=sharing",
+    "previewUrl": "https://docs.google.com/document/d/1PcXUc1_tF6EhJeF__TOLpSCcKTZH9VEZZqt8pK_13UI/preview"
   },
   "about": {
     "locationLine": "Ningbo, China",
-    "introText": "I am a Ph.D. student in the School of Communication at Florida State University (FSU). My research examines how people cognitively and emotionally engage with media and communication technologies, and how that engagement shapes their decisions, social connections, and well-being. I am especially interested in interactive media and AI, and in how these technologies can be designed to support healthier human-technology interaction. Before FSU, I earned an M.A. in Quantitative Methods in the Social Sciences from Columbia University and a B.S. in Advertising from Syracuse University.",
+    "introText": "I am a Ph.D. student in the School of Communication at Florida State University. My research focuses on how individuals cognitively and emotionally engage with media and communication technologies, and how these experiences influence decision-making, social connections, and well-being. I am particularly interested in interactive media and artificial intelligence, with an emphasis on promoting healthier human-technology interactions. I hold an M.A. in Quantitative Methods in the Social Sciences from Columbia University and a B.S. in Advertising from Syracuse University.",
     "education": [
+      {
+        "school": "Florida State University",
+        "degree": "Ph.D., Communication (In Progress)"
+      },
       {
         "school": "Columbia University",
         "degree": "M.A., Quantitative Methods in the Social Sciences"
       },
       {
         "school": "Syracuse University",
-        "degree": "B.Sc., Advertising"
+        "degree": "B.S., Advertising"
       }
     ],
     "affiliations": [
@@ -67,18 +69,18 @@
     "researchInterests": [
       "Media Psychology",
       "Human-Computer Interaction",
-      "Computational Social Science",
-      "Digital Platforms"
+      "Interactive Media",
+      "Artificial Intelligence"
     ],
     "computerBuildUrl": "https://pcpartpicker.com/list/nM6LC8",
     "computerTestUrl": "http://www.3dmark.com/spy/55808007"
   },
   "research": {
-    "overview": "My research focuses on how interactive media, especially video games and immersive technologies such as VR and AR, influence users\u2019 stress, motivation, and emotional well-being.",
-    "tagline": "My research examines how interactive media shape users\u2019 stress, motivation, and well-being. I study when enjoyable experiences become demanding and how design can support both engagement and restoration."
+    "overview": "My research focuses on how individuals cognitively and emotionally engage with media and communication technologies, with particular interest in interactive media and artificial intelligence.",
+    "tagline": "My research examines how people cognitively and emotionally engage with media and communication technologies, and how these experiences influence decision-making, social connections, and well-being."
   },
   "publications": {
-    "intro": "A collection of peer-reviewed journal articles, conference proceedings, and collaborative research spanning Human-Computer Interaction, Social Computing, and Interactive Media."
+    "intro": "Theses, conference presentations, and collaborative research spanning Media Psychology, Human-Computer Interaction, and Interactive Media."
   },
   "photoLab": {
     "intro": "A collection of visual explorations\u2014moments of symmetry, light, and structured chaos in the built environment and beyond."

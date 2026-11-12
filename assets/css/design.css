@@ -390,6 +390,12 @@ a:hover {
   color: var(--color-secondary);
 }
 
+.profile-card__position {
+  margin: 0 0 0.25rem;
+  font-weight: 500;
+  color: var(--color-on-surface);
+}
+
 .profile-links {
   list-style: none;
   margin: 0 0 2rem;
@@ -1184,416 +1190,61 @@ a:hover {
   }
 }
 
-/* CV page */
+/* CV page — the document is maintained in Google Docs. */
 .cv-page-header {
-  --cv-title-leading-gap: calc(0.67 * clamp(2.25rem, 5vw, 3rem));
   display: flex;
   flex-direction: column;
-  gap: var(--stack-md);
-  margin-bottom: var(--stack-lg);
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-block: 1rem var(--stack-md);
 }
 
-.cv-page-header__text .text-body-lg {
+.cv-page-header h1 {
   margin: 0;
 }
 
-.cv-page-header__download {
-  align-self: flex-start;
-  padding: var(--stack-md) 2.25rem;
-  border: 1px solid rgba(111, 121, 122, 0.22);
+.cv-page-header .btn {
+  flex-shrink: 0;
+  justify-content: center;
+}
+
+.cv-document {
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
   border-radius: var(--radius-xl);
+  background: var(--color-surface-lowest);
+  box-shadow: var(--shadow-ambient-lg);
+}
+
+.cv-document__frame {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  height: 80dvh;
+  min-height: 36rem;
+  border: 0;
+  background: var(--color-surface-lowest);
 }
 
 @media (min-width: 768px) {
   .cv-page-header {
     flex-direction: row;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
     gap: var(--gutter);
   }
+}
 
-  .cv-page-header__text {
-    flex: 1;
-    max-width: 42rem;
+@media (max-width: 479px) {
+  .cv-page-header .btn {
+    width: 100%;
   }
 
-  .cv-page-header__download {
-    flex-shrink: 0;
-    margin-top: calc(var(--cv-title-leading-gap) + var(--stack-sm));
+  .cv-document {
+    margin-inline: calc(-1 * var(--gutter));
+    border-inline: 0;
+    border-radius: 0;
   }
-}
-
-.cv-file-meta {
-  margin-top: 0.75rem;
-  font-family: var(--font-label);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-}
-
-.cv-layout {
-  display: grid;
-  gap: var(--stack-lg);
-}
-
-.cv-layout > * {
-  min-width: 0;
-}
-
-@media (max-width: 1023px) {
-  .cv-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .cv-main {
-    order: -1;
-  }
-}
-
-@media (min-width: 1024px) {
-  .cv-layout {
-    grid-template-columns: 3fr 8fr;
-    gap: var(--gutter);
-    align-items: start;
-  }
-}
-
-.cv-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--stack-md);
-}
-
-@media (min-width: 1024px) {
-  .cv-sidebar {
-    position: sticky;
-    top: calc(var(--header-height) + 1.5rem);
-  }
-}
-
-.cv-sidebar__block {
-  padding-bottom: var(--stack-sm);
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.cv-sidebar__block:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.cv-sidebar__title {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin: 0 0 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.cv-sidebar__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.cv-sidebar__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.9375rem;
-  color: var(--color-secondary);
-  line-height: 1.45;
-}
-
-.cv-sidebar__list .material-symbols-outlined {
-  color: var(--color-outline);
-  font-size: 1.125rem;
-  flex-shrink: 0;
-  margin-top: 0.1rem;
-}
-
-.cv-sidebar__list a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.cv-sidebar__list a:hover {
-  color: var(--color-primary);
-}
-
-.cv-skill-group {
-  margin-bottom: 1rem;
-}
-
-.cv-skill-group:last-child {
-  margin-bottom: 0;
-}
-
-.cv-skill-group h4 {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem;
-  color: var(--color-on-surface);
-}
-
-.cv-main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--stack-lg);
-}
-
-.cv-section__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 3vw, 1.5rem);
-  font-weight: 600;
-  color: var(--color-primary);
-  margin: 0 0 var(--stack-md);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.cv-section__title .material-symbols-outlined {
-  font-size: 1.75rem;
-}
-
-.cv-edu-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.cv-edu-item {
-  padding: 1.5rem;
-}
-
-.cv-edu-item__date {
-  font-family: var(--font-label);
-  font-size: 0.8125rem;
-  color: var(--color-primary-container);
-  margin: 0 0 0.35rem;
-}
-
-.cv-edu-item__degree {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin: 0 0 0.35rem;
-  color: var(--color-on-surface);
-}
-
-.cv-edu-item__school {
-  margin: 0;
-  color: var(--color-secondary);
-}
-
-.cv-edu-item__detail {
-  margin: 0.5rem 0 0;
-  font-size: 0.9375rem;
-  color: var(--color-secondary);
-  font-style: italic;
-}
-
-.cv-entry,
-.cv-edu-item,
-.cv-teaching-item,
-.cv-panel {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface-lowest);
-  transition: background var(--transition), box-shadow var(--transition);
-}
-
-.cv-entry::before,
-.cv-edu-item::before,
-.cv-teaching-item::before,
-.cv-panel::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--color-primary-container);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform var(--transition);
-}
-
-.cv-entry:hover,
-.cv-edu-item:hover,
-.cv-teaching-item:hover,
-.cv-panel:hover {
-  background: var(--color-background-subtle);
-  box-shadow: var(--shadow-ambient);
-}
-
-.cv-entry:hover::before,
-.cv-edu-item:hover::before,
-.cv-teaching-item:hover::before,
-.cv-panel:hover::before {
-  transform: scaleY(1);
-}
-
-.cv-entry {
-  padding: 1.5rem;
-}
-
-.cv-entry + .cv-entry {
-  margin-top: 1rem;
-}
-
-.cv-entry__head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 0.75rem;
-}
-
-@media (min-width: 640px) {
-  .cv-entry__head {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-  }
-}
-
-.cv-entry__role {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin: 0;
-  color: var(--color-on-surface);
-}
-
-.cv-entry__date {
-  font-family: var(--font-label);
-  font-size: 0.8125rem;
-  color: var(--color-primary-container);
-  flex-shrink: 0;
-}
-
-.cv-entry__org {
-  margin: 0 0 0.25rem;
-  font-weight: 500;
-  color: var(--color-secondary);
-}
-
-.cv-entry__pi {
-  margin: 0 0 0.75rem;
-  font-weight: 500;
-  color: var(--color-secondary);
-}
-
-.cv-entry ul {
-  margin: 0;
-  padding-left: 1.2rem;
-  color: var(--color-on-surface-variant);
-}
-
-.cv-entry li {
-  margin-bottom: 0.35rem;
-}
-
-.cv-bib {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.cv-bib__item {
-  padding: 1rem 1.25rem;
-  background: var(--color-background-subtle);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--color-on-surface-variant);
-}
-
-.cv-bib__item strong,
-.cv-bib__item .author-self {
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.cv-teaching-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.cv-teaching-item {
-  display: flex;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-}
-
-.cv-teaching-item .material-symbols-outlined {
-  color: var(--color-secondary);
-  flex-shrink: 0;
-}
-
-.cv-teaching-item__school {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  margin: 0 0 0.35rem;
-  color: var(--color-on-surface);
-}
-
-.cv-teaching-item ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.9375rem;
-  color: var(--color-on-surface-variant);
-}
-
-.cv-teaching-item li {
-  margin-bottom: 0.35rem;
-}
-
-.cv-panel {
-  padding: 1.5rem;
-}
-
-.cv-simple-list {
-  margin: 0;
-  padding-left: 1.2rem;
-  color: var(--color-on-surface-variant);
-}
-
-.cv-simple-list li {
-  margin-bottom: 0.5rem;
-}
-
-.cv-lang-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.cv-lang-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.cv-lang-item__name {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--color-on-surface);
-}
-
-.cv-lang-item__level {
-  font-size: 0.9375rem;
-  color: var(--color-on-surface-variant);
 }
 
 /* Photo Lab */

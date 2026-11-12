@@ -11,7 +11,7 @@ Hanyi Xu's personal academic website — a static site hosted on GitHub Pages at
 - `index.html` — Home / About Me
 - `research.html` — Research interests and master's thesis summary
 - `publications.html` — Manuscripts and presentations
-- `cv.html` — Full web CV (education, experience, publications, etc.) with PDF download (`files/CV_HanyiXu.pdf`)
+- `cv.html` — Embedded Google Docs CV with a direct document link; URLs are managed under `cv` in `config/site.json`
 - `photo-lab.html` — Client-side photography gallery with filtering and lightbox
 
 ## Centralized Config
