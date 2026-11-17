@@ -235,7 +235,6 @@ hanyixu.github.io/
 │       └── academicons/    # Legacy
 ├── files/
 │   ├── CV_HanyiXu.pdf
-│   ├── CNS2026.pdf
 │   ├── paper-pmena-2024.pdf
 │   ├── slides-pmena-2024.pdf
 │   └── slides-ACCMOM-2024.pdf
