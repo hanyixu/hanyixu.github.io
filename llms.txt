@@ -5,7 +5,7 @@
 - [主页 / About Me](https://hanyixu.com/): 个人简介、研究方向概述，以及联系方式与外部主页链接（ORCID/GitHub/LinkedIn/FSU 目录页）。
 - [Research](https://hanyixu.com/research.html): 研究方向概述、研究所属实验室（CEL、PACT Lab、ICC Lab），以及硕士论文《Why Games Stop Feeling Fun》与关键发现摘要。
 - [Publications & Presentations](https://hanyixu.com/publications.html): 论文与报告（manuscripts、presentations）条目列表，含 DOI 与部分 PDF/Slides 链接。
-- [CV](https://hanyixu.com/cv.html): 在线简历，嵌入 Google Docs 文档。
+- [CV](https://hanyixu.com/cv.html): 在线简历，页面内展示 PDF（https://hanyixu.com/files/CV_HanyiXu.pdf）。
 
 ## 关键事实（Key Facts）
 - 身份：佛罗里达州立大学（Florida State University）传播学院（School of Communication）Ph.D. 学生

@@ -13,7 +13,7 @@
     <link rel="preload" href="./assets/fonts/material-symbols-outlined.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="./assets/css/material-symbols.css">
     <link rel="stylesheet" href="./assets/css/brand-icons.css">
-    <link rel="stylesheet" href="./assets/css/design.css?v=20261112">
+    <link rel="stylesheet" href="./assets/css/design.css?v=20261226">
   </head>
   <body>
     <header class="site-header">
@@ -49,17 +49,17 @@
         <div class="site-container page-content">
           <header class="cv-page-header">
             <h1 class="text-display text-display--primary">Curriculum Vitae</h1>
-            <a class="btn btn--primary" data-site-href="cv.documentUrl" target="_blank" rel="noopener noreferrer">
-              Open in Google Docs
+            <a class="btn btn--primary" href="./files/CV_HanyiXu.pdf" data-site-href="cv.documentUrl" target="_blank" rel="noopener noreferrer">
+              Open PDF
               <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
             </a>
           </header>
 
-          <div class="cv-document">
-            <iframe class="cv-document__frame" data-site-src="cv.previewUrl" title="Curriculum Vitae — Google Docs preview" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="cv-document" data-cv-viewer>
+            <p class="cv-document__status">Loading the CV…</p>
           </div>
           <noscript>
-            <p class="text-body">Please enable JavaScript to load the CV.</p>
+            <p class="text-body">JavaScript is needed to show the CV on this page. You can still use the Open PDF button.</p>
           </noscript>
         </div>
       </main>
@@ -80,5 +80,6 @@
 
     <script src="./assets/js/apply-site-config.js?v=20261112"></script>
     <script src="./assets/js/site.js?v=20260525k"></script>
+    <script type="module" src="./assets/js/cv-viewer.js?v=20261226"></script>
   </body>
 </html>

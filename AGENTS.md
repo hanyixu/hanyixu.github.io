@@ -15,7 +15,7 @@ Hanyi Xu's personal academic website — a static site hosted on GitHub Pages at
 | Home / About Me | `index.html` | Profile card (sidebar), About Me text, Education cards, Research Interest chips, tech links |
 | Research | `research.html` | Research Overview, Research Affiliations (lab cards linking to each lab), Master's Thesis summary |
 | Publications | `publications.html` | Sidebar filter, Manuscripts + Presentations sections with pub-card layout |
-| CV | `cv.html` | Embedded Google Docs preview + direct document link |
+| CV | `cv.html` | CV PDF shown page by page + Open PDF link |
 | Photo Lab | `photo-lab.html` | Client-side gallery with tag filtering and lightbox |
 
 ### Navigation
@@ -35,7 +35,7 @@ Structure:
 - `links` — email, orcid, github, linkedin
 - `profiles` — avatarPath, avatarAlt
 - `site` — titleSuffix, defaultMetaDescription, copyrightYear, lastUpdatedLabel
-- `cv` — documentUrl (open in Google Docs), previewUrl (embedded preview)
+- `cv` — documentUrl (path of the CV PDF)
 - `about` — locationLine, introText, education (array), affiliations (array of {name, acronym, org, url}), researchInterests (array), computerBuildUrl, computerTestUrl
 - `research` — overview, tagline
 - `publications` — intro
@@ -104,6 +104,8 @@ BEM-style: `.site-header`, `.site-header__inner`, `.site-header__actions`, `.pro
 | `assets/js/apply-site-config.js` | Config injection via data attributes |
 | `assets/js/site.js?v=YYYYMMDD` | Mobile nav toggle + scroll fade-in animations |
 | `assets/js/photo-lab.js?v=YYYYMMDDb` | Gallery filtering + lightbox |
+| `assets/js/cv-viewer.js?v=YYYYMMDD` | Draws the CV PDF on `cv.html` |
+| `assets/vendor/pdfjs/` | Self-hosted PDF.js 5.7.284 (legacy build, for older browsers), used by `cv-viewer.js` |
 | `assets/img/favicon.png` | Favicon (linked in all pages) |
 | `assets/img/photo-lab/full/` | Full-resolution gallery images |
 | `assets/img/photo-lab/thumbs/` | Gallery thumbnails (800px width) |
@@ -129,7 +131,7 @@ All pages load scripts in this order (required):
 
 1. `apply-site-config.js` — must run first (populates data attributes before anything else reads them)
 2. `site.js` — mobile nav + animations
-3. `photo-lab.js` — only on `photo-lab.html`
+3. `photo-lab.js` — only on `photo-lab.html`; `cv-viewer.js` (a module) — only on `cv.html`
 
 ## Page Template
 
@@ -189,13 +191,10 @@ When adding photos:
 
 ## CV Page-specific Patterns
 
-- The CV content is maintained in Google Docs, not in HTML or an uploaded PDF.
-- `config/site.json` stores `cv.documentUrl` (the shared document) and `cv.previewUrl` (its `/preview` URL).
-- `cv-page-header` contains the title and an “Open in Google Docs” link using `data-site-href="cv.documentUrl"`.
-- `cv-document__frame` embeds the document using `data-site-src="cv.previewUrl"` and an accessible title.
-- Keep the document accessible to anyone with the link as a viewer so visitors do not need to sign in.
-- Refreshing the CV page loads the current document; there is no local content copy or polling that interrupts reading.
-- Archived PDF files are not linked from the CV page.
+- The CV is the PDF at `files/CV_HanyiXu.pdf`. To update it, replace that file and keep the name.
+- `config/site.json` stores its path as `cv.documentUrl`.
+- `cv-page-header` contains the title and an “Open PDF” link using `data-site-href="cv.documentUrl"`.
+- `assets/js/cv-viewer.js` reads that link and draws every page into `[data-cv-viewer]` with PDF.js, plus a text layer and clickable links. An `<iframe>` is avoided because phone browsers do not reliably show every page of an embedded PDF.
 
 ## File Structure Conventions
 
